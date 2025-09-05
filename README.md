@@ -1,152 +1,208 @@
 # AI Travel Assistant
 
-An intelligent travel planning assistant that helps users plan their trips using natural language conversation. The assistant provides personalized itineraries, real-time flight and hotel options, and alternative travel suggestions.
+An intelligent, full-stack travel planning assistant powered by AI that helps users plan their trips through natural language conversation. The application provides personalized itineraries, real-time flight and hotel data, weather information, and alternative travel suggestions.
 
-## Features
+## Key Features
 
-- Natural language conversation for trip planning
-- Real-time flight and hotel data
-- Weather information and forecasts
-- Personalized itineraries based on user preferences
-- Modern, responsive web interface
-- Real-time chat interface
-- Interactive itinerary display
+### AI-Powered Planning
+- **Natural Language Processing**: Chat with the AI using conversational language
+- **Google Gemini AI Integration**: Advanced AI for intelligent trip planning
+- **Contextual Memory**: Remembers user preferences and trip details
+- **Smart Date Parsing**: Handles various date formats and natural language
 
-## Prerequisites
+### Travel Services
+- **Real-time Flight Data**: Live flight prices and availability via Amadeus API
+- **Hotel Recommendations**: Comprehensive hotel search and booking options
+- **Weather Integration**: Current weather and forecasts for destinations
+- **Alternative Routes**: Smart suggestions for better travel options
 
-- Python 3.8 or higher
-- Node.js 16 or higher
-- npm or yarn
-- pip (Python package manager)
-- API keys for:
-  - Google Gemini AI
-  - Amadeus API (for flights)
-  - Hotel API
-  - Weather API
+### Modern Web Interface
+- **React.js Frontend**: Modern, responsive user interface
+- **Real-time Chat**: Interactive chat interface for trip planning
+- **Interactive Itineraries**: Visual itinerary display with day-by-day planning
+- **Mobile Responsive**: Optimized for all device sizes
+- **User Authentication**: Secure login and signup system
 
-## Installation
+### Technical Features
+- **RESTful API**: Flask-based backend with modular architecture
+- **Database Integration**: SQLite database for user management
+- **Environment Configuration**: Secure API key management
+- **Error Handling**: Robust error handling and user feedback
+- **API Rate Limiting**: Efficient API usage and cost management
 
-1. Clone the repository:
-```bash
-git clone https://github.com/yourusername/AI_Travel_Assistant.git
-cd AI_Travel_Assistant
-```
+## Technology Stack
 
-2. Set up the backend:
-```bash
-# Create and activate a virtual environment
-python3 -m venv venv
-source venv/bin/activate  # On Windows: .\venv\Scripts\activate
+### Backend Technologies
+- **Python 3.8+**: Core programming language
+- **Flask**: Web framework for API development
+- **Google Gemini AI**: Natural language processing and AI
+- **Amadeus API**: Flight data and travel services
+- **SQLite**: Database for user management
+- **Python-dotenv**: Environment variable management
 
-# Install Python dependencies
-pip install -r requirements.txt
+### Frontend Technologies
+- **React.js 18**: Modern JavaScript framework
+- **Axios**: HTTP client for API communication
+- **React Router**: Client-side routing
+- **CSS3**: Modern styling and responsive design
+- **Web Vitals**: Performance monitoring
 
-# Create .env file for backend
-echo "GEMINI_API_KEY=your_gemini_api_key
-AMADEUS_CLIENT_ID=your_amadeus_client_id
-AMADEUS_CLIENT_SECRET=your_amadeus_client_secret
-HOTEL_API_KEY=your_hotel_api_key
-WEATHER_API_KEY=your_weather_api_key" > .env
-```
-
-3. Set up the frontend:
-```bash
-# Navigate to frontend directory
-cd frontend
-
-# Install Node.js dependencies
-npm install
-# or if using yarn
-yarn install
-
-# Create .env file for frontend
-echo "REACT_APP_API_URL=http://localhost:5000" > .env
-```
-
-## Running the Application
-
-1. Start the backend server:
-```bash
-# Make sure you're in the root directory and virtual environment is activated
-python backend/sample.py
-```
-
-2. In a new terminal, start the frontend development server:
-```bash
-# Navigate to frontend directory
-cd frontend
-
-# Start the development server
-npm start
-# or if using yarn
-yarn start
-```
-
-3. Open your browser and navigate to `http://localhost:3000`
+### External APIs
+- **Google Gemini AI**: AI conversation and itinerary generation
+- **Amadeus API**: Flight search and booking data
+- **Weather API**: Weather forecasts and climatology
+- **Hotel API**: Hotel search and pricing
 
 ## Project Structure
 
 ```
 AI_Travel_Assistant/
-├── backend/
-│   ├── sample.py          # Main application file
-│   ├── amadeus_api.py     # Flight data integration
-│   ├── hotel_api.py       # Hotel data integration
-│   └── weather_api.py     # Weather data integration
-├── frontend/
-│   ├── public/           # Static files
+├── backend/                    # Python Flask backend
+│   ├── sample.py              # Main Flask application
+│   ├── server.py              # Alternative server implementation
+│   ├── amadeus_api.py         # Flight data integration
+│   ├── hotel_api.py           # Hotel search integration
+│   ├── weather_api.py         # Weather data integration
+│   ├── requirements.txt       # Python dependencies
+│   └── users.db              # SQLite database
+├── frontend/                   # React.js frontend
+│   ├── public/                # Static assets
 │   ├── src/
-│   │   ├── components/   # React components
-│   │   ├── styles/      # CSS and styling
-│   │   ├── utils/       # Utility functions
-│   │   └── App.js       # Main React component
-│   ├── package.json     # Frontend dependencies
-│   └── .env            # Frontend environment variables
-├── requirements.txt     # Backend Python dependencies
-├── .env                # Backend environment variables
-└── README.md          # This file
+│   │   ├── components/        # React components
+│   │   │   ├── Auth/         # Authentication components
+│   │   │   ├── FlightCard.js # Flight display component
+│   │   │   └── ItineraryDayCard.js # Itinerary components
+│   │   ├── context/          # React context providers
+│   │   ├── styles/           # CSS styling
+│   │   └── utils/            # Utility functions
+│   ├── package.json          # Node.js dependencies
+│   └── README.md            # Frontend documentation
+├── docs/                      # Project documentation
+├── .env.example              # Environment variables template
+├── requirements.txt          # Backend dependencies
+├── setup.py                  # Installation script
+└── README.md                # This file
 ```
 
-## Frontend Features
+## Installation
 
-- Modern, responsive design
-- Real-time chat interface
-- Interactive itinerary display
-- Flight and hotel option cards
-- Weather information display
-- Alternative route suggestions
-- Mobile-friendly layout
+### Prerequisites
+- Python 3.8 or higher
+- Node.js 16 or higher
+- npm or yarn
+- API keys (see setup section)
 
-## API Integration
+### Setup Instructions
 
-The application integrates with several APIs:
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/Gthejesraj/AI_Travel_Assistant.git
+   cd AI_Travel_Assistant
+   ```
 
-1. **Google Gemini AI**: Powers the natural language conversation and itinerary generation
-2. **Amadeus API**: Provides real-time flight data and alternative routes
-3. **Hotel API**: Offers hotel availability and pricing
-4. **Weather API**: Supplies weather forecasts and climatology data
+2. **Set up the backend**
+   ```bash
+   # Create virtual environment
+   python3 -m venv venv
+   source venv/bin/activate  # On Windows: .\venv\Scripts\activate
+   
+   # Install dependencies
+   pip install -r requirements.txt
+   
+   # Set up environment variables
+   cp .env.example .env
+   # Edit .env with your API keys
+   ```
+
+3. **Set up the frontend**
+   ```bash
+   cd frontend
+   npm install
+   cp .env.example .env.local
+   # Edit .env.local with your API URL
+   ```
+
+4. **Run the application**
+   ```bash
+   # Terminal 1 - Backend
+   python backend/sample.py
+   
+   # Terminal 2 - Frontend
+   cd frontend
+   npm start
+   ```
+
+5. **Access the application**
+   - Open your browser to `http://localhost:3000`
+
+## API Keys Configuration
+
+Required API keys:
+
+1. **Google Gemini AI**
+   - Visit [Google AI Studio](https://makersuite.google.com/app/apikey)
+   - Create a new API key
+   - Add to `.env` as `GEMINI_API_KEY`
+
+2. **Amadeus API**
+   - Sign up at [Amadeus for Developers](https://developers.amadeus.com/)
+   - Get your API key and secret
+   - Add to `.env` as `AMADEUS_API_KEY` and `AMADEUS_API_SECRET`
+
+3. **Weather API** (Optional)
+   - Sign up at [OpenWeatherMap](https://openweathermap.org/api)
+   - Get your API key
+   - Add to `.env` as `WEATHER_API_KEY`
+
+## Usage Examples
+
+### Natural Language Processing
+- "Book me a flight to Tokyo next month"
+- "Find hotels in New York under $200 per night"
+- "What's the weather like in London in December?"
+- "Plan a romantic weekend getaway"
+
+### AI Conversation
+```
+User: "I want to plan a trip to Paris for 5 days in June"
+AI: "Great! I'd love to help you plan your Paris trip. Let me gather some information..."
+```
+
+## API Endpoints
+
+- `POST /api/chat` - Chat with AI assistant
+- `GET /api/flights` - Search flights
+- `GET /api/hotels` - Search hotels
+- `GET /api/weather` - Get weather data
+- `POST /api/auth/login` - User authentication
+- `POST /api/auth/signup` - User registration
 
 ## Development
 
 ### Backend Development
-- The backend is built with Python and uses Flask for the API
-- All API integrations are modular and can be easily extended
-- Environment variables are managed using python-dotenv
+- Flask RESTful API endpoints
+- Modular design with separate service modules
+- Comprehensive error handling
+- SQLite database for user data storage
 
 ### Frontend Development
-- Built with React.js
-- Uses modern React hooks and functional components
-- Styled with CSS modules for component-specific styling
-- Real-time updates using WebSocket connection
+- React Hooks for modern functional components
+- Context API for state management
+- Mobile-first responsive design
+- Reusable component architecture
 
 ## Contributing
 
 1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Create a Pull Request
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## Support
 
-For support, please open an issue in the GitHub repository or contact the maintainers.
+For support, please open an issue in the GitHub repository or contact the development team.
